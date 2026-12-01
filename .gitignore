@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+
+# Laravel
+/vendor/
+/node_modules/
+/.env
+/public/build
+/storage/*.key
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dataset dan model AI
+dataset/
+*.h5
+*.keras
+*.pt
+*.pth
+
+# VS Code
+.vscode/
