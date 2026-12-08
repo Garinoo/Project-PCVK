@@ -1,7 +1,9 @@
 from rest_framework import serializers
+from .models import DetectionHistory
 
 
 class EyeImageSerializer(serializers.Serializer):
+
     image = serializers.ImageField(required=True)
 
     def validate_image(self, value):
@@ -11,3 +13,26 @@ class EyeImageSerializer(serializers.Serializer):
             )
 
         return value
+
+
+class DetectionHistorySerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = DetectionHistory
+
+        fields = [
+            'id',
+            'image',
+            'prediction',
+            'confidence',
+            'algorithm',
+            'created_at'
+        ]
+
+        read_only_fields = [
+            'id',
+            'prediction',
+            'confidence',
+            'algorithm',
+            'created_at'
+        ]

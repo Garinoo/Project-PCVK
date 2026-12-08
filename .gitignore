@@ -1,32 +1,46 @@
 # Python
-.venv/
 __pycache__/
 *.py[cod]
-.pytest_cache/
+*.pyo
+.venv/
+venv/
+env/
 
 # Django
 *.sqlite3
+db.sqlite3
 media/
 staticfiles/
 
 # Laravel
-/vendor/
-/node_modules/
-/.env
-/public/build
-/storage/*.key
+EyeStateDetection/vendor/
+EyeStateDetection/node_modules/
+EyeStateDetection/.env
+EyeStateDetection/.env.backup
+EyeStateDetection/storage/*.key
+
+# Laravel generated files
+EyeStateDetection/bootstrap/cache/*.php
+EyeStateDetection/storage/framework/cache/*
+EyeStateDetection/storage/framework/sessions/*
+EyeStateDetection/storage/framework/views/*
+EyeStateDetection/storage/logs/*
+
+# Node
+node_modules/
 
 # Environment
 .env
 .env.*
 !.env.example
 
-# Dataset dan model AI
-dataset/
-*.h5
-*.keras
-*.pt
-*.pth
-
-# VS Code
+# IDE
 .vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python model artifacts
+# Jangan abaikan eye_state_svm.pkl karena dibutuhkan untuk prediksi.

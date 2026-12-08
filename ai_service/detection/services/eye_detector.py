@@ -3,6 +3,7 @@ import numpy as np
 
 
 def preprocess_eye_image(image_file):
+
     image_bytes = image_file.read()
 
     image_array = np.frombuffer(
@@ -18,4 +19,14 @@ def preprocess_eye_image(image_file):
     if image is None:
         raise ValueError("Gambar tidak dapat dibaca.")
 
-    return image
+    gray_image = cv2.cvtColor(
+        image,
+        cv2.COLOR_BGR2GRAY
+    )
+
+    resized_image = cv2.resize(
+        gray_image,
+        (64, 64)
+    )
+
+    return resized_image
